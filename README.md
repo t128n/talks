@@ -2,6 +2,8 @@
 
 Workshops and talks, one folder per edition. Slides come from [`t128n/slides`](https://github.com/t128n/slides) over jsDelivr, so there is no build step.
 
+Published: <https://t128n.github.io/talks/> — the index lists every edition, each deck at `/<edition>/slides/`.
+
 ## Quick start
 
 ```sh
