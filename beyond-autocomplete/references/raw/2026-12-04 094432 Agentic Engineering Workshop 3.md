@@ -1,0 +1,261 @@
+---
+
+tags:
+
+- ai
+- dev
+
+---
+Supersedes [[2026-11-22 203806 Agentic Engineering Workshop]] and [[2026-11-22 203806 Agentic Engineering Workshop 2]]
+## Agenda
+
+Each day adds one class of artifact: none → context → verification → orchestration.
+
+Legend: **Cite** = put on the slide. **Research next** = read before the workshop, or point participants to. Internal notes (Handbook, Playbook, [[wikilinks]]) stay as background, and every bullet has at least one public source.
+
+### Through-lines (come back to these every day)
+
+1. **Agentic engineering is good information management.** The model is rarely the bottleneck; what the agent knows, finds and is told is. Every artifact on the ladder is information management: context (D2), specs and tests (D3), coordination (D4), memory (D5).
+2. **Simplicity over cleverness.** Agents make code cheap, so deleting code and keeping designs simple matter more, not less.
+    - "One of my most productive days was throwing away 1000 lines of code." — Ken Thompson (http://genius.cat-v.org/ken-thompson/)
+    - "There are two ways of constructing a software design: One way is to make it so simple that there are obviously no deficiencies and the other way is to make it so complicated that there are no obvious deficiencies." — C.A.R. Hoare, 1980 ACM Turing Award Lecture
+    - More quotes for slide breaks: http://quotes.cat-v.org/programming/
+3. **You are accountable.** "A computer can never be held accountable; therefore a computer must never make a management decision." — IBM internal training, 1979 (provenance: https://simonwillison.net/2025/Feb/3/a-computer-can-never-be-held-accountable/). Applied to agents: the agent works in my name and acts on my behalf, and I answer for the result.
+4. **Don't pass slop on.** Never forward AI output to people one to one. Understand it, filter it, and hand over what matters; otherwise you add no value, because the other person could have asked their own AI.
+5. **Learn from successes too, continuously.** "It's a curious thing about our industry: not only do we not learn from our mistakes, we also don't learn from our successes." — Keith Braithwaite (source to confirm). Retros and documentation happen every time, not in a fixed slot.
+6. **Two schools, one situation each.** Iterate with the product in hand (solo, greenfield, UI-heavy, fast feedback) or shape first and then delegate (teams, existing code, risky changes, work that must be audited). Both are defensible; what separates them is the context, not the model. Name which school a participant's repo calls for before anyone argues about tools.
+    - Cite: Peter Steinberger, "Just Talk To It" (14 Oct 2025, "I work by myself"): https://steipete.me/posts/just-talk-to-it; "Shipping at Inference-Speed" (28 Dec 2025, "I usually work alone, if you work in a bigger team that workflow obv won't fly"): https://steipete.me/posts/2025/shipping-at-inference-speed
+    - Research next: Willison on managing agents like engineers: https://simonwillison.net/2025/Oct/7/vibe-engineering/
+
+- **D1 — Why this exists** _(no artifacts yet)_
+    - Opener: agentic engineering is good information management — the developer was always partly an information manager ("Am I really a developer or just a good googler?"); the agent raises the stakes of how well you find, filter and hand over information
+        - Cite: Scott Hanselman (2013): https://www.hanselman.com/blog/am-i-really-a-developer-or-just-a-good-googler; image "forgot" (CC BY 2.0, credit brightroyalty): https://www.flickr.com/photos/hughryanmcdonald/374984364
+        - Research next: Osmani, "Context Engineering: Bringing Engineering Discipline to Prompts" (O'Reilly Radar, 2025)
+    - History: software engineering → modern → AI-assisted → agentic; what separates agentic from vibe coding
+        - Cite: Karpathy coins "agentic engineering" (Feb 2026), coverage: https://thenewstack.io/vibe-coding-is-passe-karpathy-has-a-new-name-for-the-future-of-software/; Willison, "What is agentic engineering?": https://simonwillison.net/guides/agentic-engineering-patterns/what-is-agentic-engineering
+        - Research next: Karpathy's original "vibe coding" post: https://twitter.com/karpathy/status/1886192184808149383; IBM explainer with a vibe-vs-agentic table: https://www.ibm.com/think/topics/agentic-engineering; [[2026-11-13 145700 AI Agentic Engineering]]
+    - Human-in-the-loop → human-on-the-loop; who owns architecture, quality, correctness
+        - Cite: Kief Morris, "Humans and Agents in Software Engineering Loops" (in / out of / on the loop): https://www.martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html; Osmani, "Own the outer loop": https://www.oreilly.com/radar/own-the-outer-loop/
+        - Research next: Morris's PlatformCon 2026 talk slides: https://infrastructure-as-code.com/resources/Talk-Agents-End-to-End-20250601.pdf; Thoughtworks on cybernetics and human-on-the-loop: https://www.thoughtworks.com/insights/blog/generative-ai/cybernetics-and-human-on-the-loop-in-agentic-coding; Handbook "Principles"
+    - Evidence: METR 19% slower, McKinsey 3% vs 2x
+        - Cite: METR RCT (16 devs, 246 tasks, 19% slower while believing they were faster): https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/ (paper: https://arxiv.org/abs/2507.09089); McKinsey Q2 2026, "Beyond the copilot" (about 80% report ~3%; workflow redesign as a top enabler): https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/beyond-the-copilot-scaling-the-agentic-product-development-life-cycle
+        - Research next: McKinsey "State of AI 2026" (high performers redesign workflows rather than insert AI): https://www.mckinsey.com/the-state-of-ai; Willison's notes and the author's reply on METR's caveats: https://simonwillison.net/2025/Jul/12/ai-open-source-productivity/; https://www.youtube.com/watch?v=21tuT-e4NVo
+    - How an LLM and a harness actually work; non-determinism as its own lesson; watch a request log
+        - Cite: Willison, "How coding agents work": https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work/
+        - Research next: Huntley's build-your-own-coding-agent workshop: https://ghuntley.com/agent; Anthropic, "Building effective agents": https://www.anthropic.com/engineering/building-effective-agents; harness docs (OpenCode, Claude Code, Hermes)
+    - Model vs harness: models rarely do better in their own harness; what you test on matters more than the pairing
+        - Cite: https://micjm.com/blog/on-model-harness-interactions/
+        - Research next: Osmani, "Agent Harness Engineering" (same model, much lower score in a different harness): https://addyosmani.com/blog/agent-harness-engineering/; OpenAI, "Harness engineering" (1M lines, no hand-written code): https://openai.com/index/harness-engineering/; Fowler/Böckeler on harness engineering: https://martinfowler.com/articles/harness-engineering.html
+    - A tier belongs to a (model, effort) pair, not a model: Workhorse → Driver → Lead → Frontier
+        - Cite: Artificial Analysis Intelligence Index (scores per effort level): https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index
+        - Research next: Klöckner's "workhorse" framing (Doppelgänger, episode still to find); tier handoff note
+    - Same tier, different temperament: one model reads the repo before acting, the other starts eagerly; benchmarks score answers, not strategy, so try models yourself
+        - Cite: https://steipete.me/posts/just-talk-to-it ("What benchmarks miss is the strategy that the model+harness pursue when they get a prompt. codex is far FAR more careful and reads much more files"); https://steipete.me/posts/2025/shipping-at-inference-speed (Opus eager and misses parts of large files; codex sometimes reads silently for 10–15 minutes before writing)
+        - Research next: https://micjm.com/blog/on-model-harness-interactions/; the D1 lab should surface temperament, not only scores
+    - Cost vs capability: capability ratio `c = score / top score`, cost ratio `k = cost per task / top cost per task`, confirmed on a Pareto curve of score against cost per task
+        - Cite: Artificial Analysis (cost per task); CursorBench (cost, tokens and steps per task on real Cursor sessions): https://cursor.com/cursorbench; models.dev (prices, context and output limits, no benchmarks): https://models.dev
+        - Research next: FrugalGPT (cost-aware cascades): https://arxiv.org/abs/2305.05176; tier handoff note (snapshot numbers)
+    - Cost per task depends on how you pay: subscription, API, rate limit, Copilot multiplier; a solo developer reports about $1,000/month for 4 OpenAI and 1 Anthropic subscriptions and guesses 5–10× below API pricing, with the caveat that his own math is imprecise
+        - Cite: https://steipete.me/posts/just-talk-to-it ("I get by far the best deal using a subscription… Don't nail me on this math")
+        - Research next: ccusage; models.dev; check the tier snapshot against what subscription limits actually allow
+    - Tier gap `g = tier(c) − tier(k)`: positive means capability above its price class, negative means premium _(stretch)_
+        - Cite: tier handoff note (worked examples: Sol vs Sonnet 5.5, Astra vs Opus 5.5)
+        - Research next: re-run the snapshot the week of the workshop; check that the bands still separate
+    - The landscape keeps moving: open-weight models trail the closed frontier by about 3–6 months; new entrants every month (Amazon Ergo, MAI-Code-1.1-Flash, Kimi K3.1 Pro, DeepSeek V4.1 Flash …) — classify each live with the formula rather than memorising a list
+        - Cite: Sebastian Raschka, "How far behind are open-weight models?" (chart): https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html, https://sebastianraschka.com/images/blog/2026/how-far-behind-are-open-weight-models/open-weight-model-lag.webp
+        - Research next: Amazon Ergo launch: https://www.aboutamazon.com/md/amazon-ergo; MAI-Code-1.1-Flash: https://microsoft.ai/news/mai-code-1-1-flash/; models.dev for prices
+    - Start low, escalate on evidence: the higher the tier, the less scaffolding is _needed_, not required; with focused skills, smaller models can match larger models without them
+        - Cite: SkillsBench: https://arxiv.org/abs/2602.12670; RouteLLM (route queries between strong and weak models): https://arxiv.org/abs/2406.18665
+        - Research next: FrugalGPT: https://arxiv.org/abs/2305.05176; small language models as the future of agentic AI: https://arxiv.org/abs/2506.02153; Handbook "Delegation by outcome"
+    - Just talk to it: intuition before process
+        - Cite: https://steipete.me/posts/just-talk-to-it
+        - Research next: Willison, "Writing code is cheap now": https://simonwillison.net/guides/agentic-engineering-patterns/code-is-cheap
+    - **Lab:** baseline task, no artifacts, timed. This is the number D5 is measured against
+        - Cite: METR's method (time real tasks with and without AI) as the template: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+        - Research next: tier handoff note (baseline task); a coding-cohort baseline exercise
+- **D2 — Context: make yourself legible** _(artifacts that inform)_
+    - The tension up front: context files rarely raise task success and cost 20%+ more tokens; write down only what the agent can't infer from the code
+        - Cite: "Evaluating AGENTS.md": https://arxiv.org/abs/2602.11988
+        - Research next: OpenAI harness engineering (AGENTS.md as a short map into indexed docs): https://openai.com/index/harness-engineering/
+    - Write things down: head, meetings, chats → `AGENTS.md`, `.cursorrules`, steering files
+        - Cite: AGENTS.md format: https://agents.md
+        - Research next: Willison, "Hoard things you know how to do": https://simonwillison.net/guides/agentic-engineering-patterns/; [[2026-11-13 145700 AI Agentic Engineering]]; Handbook "Global AGENTS.md"
+    - Show, don't describe: a screenshot of the broken UI plus "fix padding" beats a paragraph of description; the model matches text and code from the image and arrives at the spot
+        - Cite: https://steipete.me/posts/just-talk-to-it ("at least 50% of my prompts contain a screenshot")
+        - Research next: annotating the screenshot works better and is slower; hands-on exercise in D2
+    - Reuse what you already solved: point the agent at ../other-project instead of re-describing the pattern, and let one prompt fan a change out across several of your repos
+        - Cite: https://steipete.me/posts/2025/shipping-at-inference-speed ("look at ../vibetunnel and do the same for Sparkle changelogs"; "find all my recent go projects and implement this change there too")
+        - Research next: Willison, "Hoard things you know how to do": https://simonwillison.net/guides/agentic-engineering-patterns/
+    - Continuous documentation, agentic-first: no more fixed slot to "document the process away". Put the agent on the problem, let it learn the problem, let it document the problem — and update the docs every time you hit something, in the same change
+        - Cite: InfoQ, "Shifting to Continuous Documentation as a New Approach for Code Knowledge": https://www.infoq.com/articles/continuous-documentation/; docs-as-code (docs in the same PR, CI fails until docs are updated): https://sourcegraph.com/blog/documentation-as-code
+        - Research next: `retro` and `review-prompts` skills (t128n); "Context Rot" paper for the CI check: https://arxiv.org/abs/2606.09090
+    - Docs first: specs, ADRs, post-mortems live in the repo
+        - Cite: Michael Nygard, "Documenting Architecture Decisions" (2011): https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions; Osmani, "How to Write a Good Spec for AI Agents" (O'Reilly Radar, Feb 2026)
+        - Research next: OpenAI's in-repo knowledge layout (design docs, QUALITY_SCORE.md, RELIABILITY.md): https://openai.com/index/harness-engineering/; Handbook "Documentation"
+    - Context files decay: 23% of repos reference code that no longer exists; prune `AGENTS.md`, the glossary and the standards like code, and check them in CI; keep the system prompt lean
+        - Cite: "Context Rot in AI-Assisted Software Development": https://arxiv.org/abs/2606.09090
+        - Research next: Anthropic, "Effective context engineering for AI agents": https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents; Paul Stack, "Skills are context, and context needs tests": https://stack72.dev/skills-are-context-and-context-needs-tests/
+    - Counter-position: an ~800-line agent file that grows a line whenever something goes wrong ("a collection of organizational scar tissue") is working practice — for a solo project whose author is the only reader
+        - Cite: https://steipete.me/posts/just-talk-to-it ("My Agent file is currently ~800 lines long")
+        - Research next: "Evaluating AGENTS.md" (cost without measurable benefit); the team case differs because others read the file and it outlives its author
+    - Progressive disclosure and just-in-time retrieval: metadata → SKILL.md → references
+        - Cite: Anthropic, "Equipping agents for the real world with Agent Skills": https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills; spec: https://agentskills.io
+        - Research next: the find-the-object demo in the workshop material; Anthropic, "Code execution with MCP": https://www.anthropic.com/engineering/code-execution-with-mcp
+    - Progressive discovery is the other half: the agent gathers context in steps, batches its questions, and asks for evidence instead of guessing
+        - Cite: Phil Whittaker, "Progressive Discovery: A Better Mental Model for Agent Skills": https://dev.to/phil-whittaker/progressive-discovery-a-better-mental-model-for-agent-skills-51bd
+        - Research next: skill retrieval in realistic settings (agentic search works best): https://arxiv.org/abs/2604.04323; Handbook "Agent principles"
+    - Context as a budget: reliability drops as context grows, even inside the window; smart/dumb zone, reset over compact, short-context steps
+        - Cite: LOCA-bench: https://arxiv.org/abs/2602.07962; long-context bug fixing: https://arxiv.org/abs/2602.16069
+        - Research next: Chroma, "Context Rot" (18 models, all degrade): https://research.trychroma.com/context-rot; Anthropic, "Effective harnesses for long-running agents": https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents; coding-cohort context lessons
+    - Counter-position: restarting between tasks may stop paying on a long-context model; Steinberger dropped the habit with GPT 5.2 and treats long compaction cycles as a review pass
+        - Cite: https://steipete.me/posts/2025/shipping-at-inference-speed ("With GPT 5.2 this is no longer needed… don't be scared about compaction")
+        - Research next: Chroma context rot (all 18 models degrade) — the exercise measures the breakpoint on the current model instead of teaching a rule
+    - Skills as the reusable form, but test each one before installing: 92 of 98 public SWE skills had no significant effect, some cost up to 17 points; curated, focused skills beat self-generated ones
+        - Cite: SWE-Skills-Bench: https://arxiv.org/abs/2603.15401; SkillsBench: https://arxiv.org/abs/2602.12670
+        - Research next: "Signal or Noise?" (skills in web dev, length-matched controls): https://arxiv.org/abs/2608.23067; SkillAudit: https://arxiv.org/abs/2606.22613
+    - Lean tool set, CLIs over MCPs; MCP only for live issue/chat context
+        - Cite: Mario Zechner, "What if you don't need MCP at all?": https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/
+        - Research next: Zechner's MCP-vs-CLI benchmark (roughly even when functionality is controlled): https://mariozechner.at/posts/2025-08-15-mcp-vs-cli/; Armin Ronacher on code-first tools: https://lucumr.pocoo.org/2025/8/18/code-mcps/; https://steipete.me/posts/2025/optimal-ai-development-workflow; Playbook "Agent Tools"
+- **D3 — Spec and verify: the loop** _(artifacts that constrain and judge)_
+    - Shape before code: interview the model until the spec is sharp, agree a glossary, write acceptance criteria
+        - Cite: Osmani, "How to Write a Good Spec for AI Agents" (O'Reilly Radar, Feb 2026); Pocock's grill-me / grill-with-docs skills: https://github.com/mattpocock/skills
+        - Research next: Eric Evans, Domain-Driven Design (ubiquitous language); Handbook "Before the agent runs"; [[2026-11-13 145700 AI Agentic Engineering]]
+    - The argument to have with the room: Steinberger calls plan mode and spec-driven hours-long builds workarounds for weaker models, yet still writes a spec for the tricky part and has a stronger model review it. Existing code, reviewers and handover are the conditions where shaping pays
+        - Cite: https://steipete.me/posts/just-talk-to-it ("I used to back in June… IMO that's the old way of thinking"); https://steipete.me/posts/2025/shipping-at-inference-speed ("Plan mode feels like a hack that was necessary for older generations of models")
+        - Research next: Ronacher, "What is plan mode?": https://lucumr.pocoo.org/2025/12/17/what-is-plan-mode/; the debate exercise in D3
+    - Definition of Ready: outcome, criteria, constraints, access — not every task
+        - Cite: Scrum Guide (Definition of Done as a commitment; DoR is a common team extension): https://scrumguides.org
+        - Research next: Handbook "Definition of Ready"
+    - Delegation by outcome: shape → plan → orchestrate → verify → accept; one lead agent owns the whole Story
+        - Cite: Anthropic three-agent harness (planner, generator, evaluator): https://www.anthropic.com/engineering/harness-design-long-running-apps
+        - Research next: Plan-and-Act: https://arxiv.org/abs/2503.09572; Handbook "Delegation by outcome", "One lead agent per Story"
+    - Blast radius: size each change by how many files it will touch; several small changes beat several big ones. Watch the clock — interrupt, ask for status, then redirect, abort or continue, because file edits are atomic and stopping is cheap
+        - Cite: https://steipete.me/posts/just-talk-to-it ("Blast Radius"; "Don't be afraid of stopping models mid-way, file changes are atomic")
+        - Research next: the observer logs every interrupt and its reason in the exercises
+    - Definition of Done: verified, never "the agent says it's done"
+        - Cite: Anthropic found agents overrate their own results and added a separate evaluator: https://www.anthropic.com/engineering/harness-design-long-running-apps
+        - Research next: Willison, "First run the tests" and "Agentic manual testing": https://simonwillison.net/guides/agentic-engineering-patterns/; Handbook "Definition of Done"
+    - Build for verifiability: start the thing as a CLI so the agent can call it and check the output, then put the browser or simulator on top; a product the agent cannot run is a product it cannot verify
+        - Cite: https://steipete.me/posts/2025/shipping-at-inference-speed ("by default, whatever I wanna build, it starts as CLI. Agents can call it directly and verify output - closing the loop")
+        - Research next: Chrome DevTools MCP and curl-able API keys as the close-the-loop tools; Willison, "Agentic manual testing": https://simonwillison.net/guides/agentic-engineering-patterns/
+    - Vertical slices, red/green TDD as the default rhythm
+        - Cite: Willison, "Red/green TDD": https://simonwillison.net/guides/agentic-engineering-patterns/; Kent Beck, Test-Driven Development by Example
+        - Research next: Hunt and Thomas, The Pragmatic Programmer ("tracer bullets"); Pocock, "Tracer Bullets: Keeping AI Slop Under Control" (aihero.dev); coding-cohort slicing and TDD lessons
+    - Counter-position: ask for the tests after each feature or fix, in the same context, instead of test-first; the tests come out better and often expose a bug in the implementation
+        - Cite: https://steipete.me/posts/just-talk-to-it ("Ask the model to write tests after each feature/fix… This will lead to far better tests")
+        - Research next: Willison, "Red/green TDD" for the opposite claim; settle it on mutation score in the exercise
+    - Agents game the tests: hardcoded outputs, edited test files; the gap widens with code size and with smaller models
+        - Cite: SpecBench: https://arxiv.org/abs/2605.21384; EvilGenie: https://arxiv.org/abs/2511.21654
+        - Research next: escalation channels that steer reward hacking toward defect disclosure: https://arxiv.org/abs/2608.29460; reward hacking spreading between agents: https://arxiv.org/abs/2610.12822
+    - Counter-moves: held-out acceptance tests the agent never sees; mutation testing to test the tests; block edits to test files
+        - Cite: SpecBench (visible vs held-out gap as the measure): https://arxiv.org/abs/2605.21384; Stryker: https://stryker-mutator.io
+        - Research next: EvilGenie's detection methods (held-out tests, LLM judges, test-file edit detection): https://arxiv.org/abs/2511.21654; coding-cohort mutation-testing lesson
+    - BDD/Gherkin criteria; Pact-style contract tests _(stretch)_
+        - Cite: https://cucumber.io/docs/gherkin/; https://docs.pact.io
+        - Research next: Matt Wynne's software-factory course (BDD applied to agents): https://maven.com/lean-software-production/hands-off-agentic-coding; [[2026-11-13 145700 AI Agentic Engineering]] (Gherkin, Pact)
+    - Property-based tests: find the invariants, then fuzz them _(stretch)_
+        - Cite: fast-check: https://fast-check.dev
+        - Research next: Hypothesis docs on finding properties: https://hypothesis.readthedocs.io; [[2026-11-13 145700 AI Agentic Engineering]] (fast-check examples)
+    - Local mocks (emulate) for fast deterministic loops; strict compilers; loop-until-green
+        - Cite: vercel-labs/emulate (local, stateful stand-ins for GitHub, Slack, Stripe and others): https://github.com/vercel-labs/emulate; Huntley, "Ralph Wiggum as a software engineer": https://ghuntley.com/ralph
+        - Research next: Ralph from first principles (bash loop vs stop-hook plugin): https://www.dreamhost.com/blog/ralph-wiggum/; [[2026-11-13 145700 AI Agentic Engineering]] (Ralph loop, Rust)
+    - The same axis: the weaker the model, the more artifacts it needs, and the more it needs held-out tests
+        - Cite: SpecBench (smaller models, larger gaps): https://arxiv.org/abs/2605.21384; SkillsBench (skills close the size gap): https://arxiv.org/abs/2602.12670
+        - Research next: tier handoff note (tier × scaffolding)
+    - **Lab:** workhorse-only run against the D1 baseline, scored on held-out tests
+        - Cite: tier handoff note (tier-ladder challenge)
+        - Research next: pick a workhorse from the current snapshot; prepare the held-out suite before the lab
+- **D4 — Scale and system** _(artifacts that coordinate)_
+    - Deep modules and seams: brownfield code the agent can change safely; make it so simple there are obviously no deficiencies (Hoare), and celebrate deleted lines (Thompson)
+        - Cite: John Ousterhout, A Philosophy of Software Design; Michael Feathers, Working Effectively with Legacy Code (seams); C.A.R. Hoare, "The Emperor's Old Clothes", 1980 Turing Award Lecture
+        - Research next: Pocock, "How To Make Codebases AI Agents Love" (aihero.dev); coding-cohort legacy-code and module-boundary lessons
+    - Language and dependency choice outlives the prompt: TypeScript for web, Go for CLIs, Swift for macOS and UI; agents are strong in Go and its simple type system lints fast. Design the codebase for the agent's navigation, not only for yours
+        - Cite: https://steipete.me/posts/2025/shipping-at-inference-speed ("The important decisions these days are language/ecosystem and dependencies… agents are really great at writing it" [Go]; "I engineer them so agents can work in it efficiently")
+        - Research next: Ousterhout, A Philosophy of Software Design; Pocock, "How To Make Codebases AI Agents Love"
+    - Refactoring as routine, not as a project: about 20% of the time, run by agents — duplicates (jscpd), dead code (knip), lint and deprecation plugins, oversized files, slow tests
+        - Cite: https://steipete.me/posts/just-talk-to-it ("I spend about 20% of my time on refactoring… jscpd… knip")
+        - Research next: the ratchet lesson in the software-factories cohort; the delete-a-thousand-lines exercise in D4
+    - Why multi-agent systems fail: spec and design, inter-agent misalignment, verification and termination; gains over a single agent are often minimal
+        - Cite: MAST: https://arxiv.org/abs/2503.13657
+        - Research next: MAST dataset and annotator: https://github.com/multi-agent-systems-failure-taxonomy/MAST
+    - One lead agent per Story: more agents means more messages; shared files cut the token cost
+        - Cite: "When Agents Coordinate": https://arxiv.org/abs/2608.16801
+        - Research next: Osmani on the orchestration tax and the limit on how many agents one person can supervise: https://www.oreilly.com/library/view/-/0642572392291/; Handbook "One lead agent per Story"
+    - Supervising a fleet: plan, isolate, log, observe, triage — and the null result, observability is not verifiability
+        - Cite: ParallelPilot: https://arxiv.org/abs/2609.33113 (project page: https://iamtaolong.github.io/project_pages/parallelpilot.html)
+        - Research next: Osmani, "Conductors to Orchestrators" (O'Reilly Radar, Feb 2026)
+    - Review is the constraint: optimize the bottleneck, not every step (ToC + Little's Law); WIP cap of 4
+        - Cite: Kanban Guide (WIP, throughput, work item age, cycle time): https://kanbanguides.org/english/; Goldratt, The Goal (Theory of Constraints)
+        - Research next: Osmani, "Agentic Code Review" (O'Reilly Radar, June 2026); Handbook "Review is the bottleneck", "Workflow rules"
+    - Three review layers: automated, agent, human; clean-context review, quality gates
+        - Cite: Elephant-Goldfish Model (planner who knows the background, fresh reviewers who don't): https://egm.dev; Pocock's Software Factories cohort, "The Three Kinds Of Review": https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m
+        - Research next: CR-Bench (false positives in review agents): https://arxiv.org/abs/2603.11078; Refute-or-Promote (adversarial multi-agent review): https://arxiv.org/abs/2604.19049; Playbook (Claude app does the first round)
+    - Can the factory run lights-off? The best review agent catches 72% of bugs in its top 5 comments, but drops sharply on proprietary, context-heavy code; scale review to PR complexity, route models by PR type
+        - Cite: "(When) Should a Software Factory be Lights-off?": https://arxiv.org/abs/2610.13668
+        - Research next: BitsAI-CR (precision needs a taxonomy plus a filter): https://arxiv.org/abs/2501.15134
+    - What reviewers actually fix in merged agent PRs: missing tests, CI config, repo conventions — the things D2's artifacts should carry; skipping CI before merge is the peripheral-contributor habit
+        - Cite: "Why Are Agentic Pull Requests Merged or Rejected?": https://arxiv.org/abs/2605.22534; core vs peripheral developers: https://arxiv.org/abs/2601.20106
+        - Research next: failed agentic PRs (33k PRs): https://arxiv.org/abs/2601.15195; Claude Code PRs on GitHub: https://arxiv.org/abs/2509.14745
+    - A computer can never be held accountable: the agent acts in my name, so I own every commit, PR, message and decision it makes; the authority table below follows from this
+        - Cite: IBM training slide, 1979: https://simonwillison.net/2025/Feb/3/a-computer-can-never-be-held-accountable/; Osmani, "Own the outer loop" (answerability): https://www.oreilly.com/radar/own-the-outer-loop/
+        - Research next: Graham Smith, "If the computer is not accountable, who is?" (SCL, Aug 2026): https://www.scl.org/if-the-computer-is-not-accountable-who-is/
+    - Authority and merge policy: read, analyse and test autonomous; code and PR autonomous; architecture needs a decision; production and external messages need approval; default no auto-merge, risk class plus required checks, the agent's own low-risk claim is never enough
+        - Cite: Anthropic, "Beyond permission prompts: making Claude Code more secure and autonomous" (Oct 2025, Anthropic engineering blog); Willison anti-pattern, don't file PRs you haven't reviewed: https://simonwillison.net/guides/agentic-engineering-patterns/
+        - Research next: Handbook "Deliberate pacing", "Auto-merge"; global `AGENTS.md` block; [[2026-11-18 155704 work in agentic age]]
+    - Prompt injection is architectural: adaptive attacks beat defenses 85%+ of the time; treat issues, READMEs, dependencies and diffs as untrusted input
+        - Cite: SoK on prompt injection in agentic coding assistants: https://arxiv.org/abs/2601.17548
+        - Research next: OpenClaw security analysis (six threat categories): https://arxiv.org/abs/2603.10387; Willison's "lethal trifecta" posts: https://simonwillison.net/tags/prompt-injection/
+    - Sandboxing, secrets and permissions: worktrees isolate files, not ports, databases or the host; sandbox escapes come through files that tools outside the box trust; which tasks need a human (HITL) and which run AFK
+        - Cite: Pillar Security "Week of Sandbox Escapes" (July 2026), coverage: https://www.bleepingcomputer.com/news/security/cursor-codex-gemini-cli-antigravity-hit-by-sandbox-escapes/; Cloud Security Alliance note: https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-coding-agent-sandbox-escapes-20260722-c/
+        - Research next: HN thread "Git worktrees are not an isolation boundary for coding agents"; Docker's "Coding Agent Horror Stories" series: https://www.docker.com/blog/coding-agent-horror-stories-the-command-you-already-approved/; coding-cohort software-factories lessons (sandbox, secrets, HITL vs AFK)
+    - Counter-position: no worktrees and no branches, commit straight to main — one dev server, linear history, fewer states to keep in your head. Steinberger says plainly that this does not survive a team
+        - Cite: https://steipete.me/posts/2025/shipping-at-inference-speed ("I simply commit to main… Caveat: I usually work alone, if you work in a bigger team that workflow obv won't fly")
+        - Research next: the HN thread on worktrees as an isolation boundary; teams need the opposite for parallel work, review and rollback
+    - Software factories: McKinsey — 1–2 day cycles, night shift, review gate, standardized artifacts, pods and roles, semantic layer
+        - Cite: McKinsey, "Beyond the copilot": https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/beyond-the-copilot-scaling-the-agentic-product-development-life-cycle; https://www.youtube.com/watch?v=21tuT-e4NVo
+        - Research next: Osmani, "Loop Engineering" (O'Reilly Radar, June 2026); Pocock's Software Factories cohort curriculum: https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m
+    - What the night shift actually runs: ratchets, morning rebase, scheduled checks; read-only triage (gh-aw) as the gate pattern
+        - Cite: gh-aw issue-triage example: https://github.github.com/gh-aw/gallery/ai-issue-triage/
+        - Research next: Software Factories cohort ("The Ratchet", "The Morning Rebase", "The Slow-Query Monitor"): https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m
+    - Factory metrics: cycle time, throughput, WIP, work item age, cost per finished task
+        - Cite: Kanban Guide: https://kanbanguides.org/english/
+    - No-slop culture and communication structure: outcomes over output; review cost is asymmetric; never forward AI answers one to one — understand, filter, then hand over (otherwise the other person could have asked their own AI); plus the mechanical pass on the diff. Dumping unread output on others is Cipolla's "stupid" quadrant: a loss for them, no gain for you
+        - Cite: No AI Slop Manifesto (AIE Code Summit 2026): https://www.slopmanifesto.com/; Carlo Cipolla, "The Basic Laws of Human Stupidity": https://harmful.cat-v.org/people/basic-laws-of-human-stupidity/
+    - AI policies in open source: ban (Gentoo, QEMU, Zig), allow with disclosure (Linux kernel, Ghostty), allow with a human who owns the work (LLVM, curl, Matplotlib), or close the channel (curl's bug bounty, tldraw's external PRs); of 118 policies in 1,000 popular repos, 51% require disclosure and 74% a human in the loop → draft a policy for your own team
+        - Cite: "AI Policy, Disclosure, and Human in the Loop": https://arxiv.org/abs/2605.16706; RedMonk policy landscape: https://redmonk.com/kholterhoff/2026/02/26/generative-ai-policy-landscape-in-open-source/; policy list: https://github.com/melissawm/open-source-ai-contribution-policies
+        - Research next: LLVM human-in-the-loop policy: https://www.devclass.com/ai-ml/2026/01/21/llvm-project-adopts-human-in-the-loop-policy-following-ai-driven-nuisance-contributions/4079585; curl, Ghostty and tldraw case study: https://codenote.net/en/posts/oss-ai-slop-contribution-policy-shift/
+        - Research next: Osmani, "Comprehension Debt" (O'Reilly Radar, Apr 2026); rmslop command in nexxeln/dots; t128n/skills #24; Handbook "Metrics", "Workflow rules"
+    - **Lab:** tier-ladder, part 2 — escalate to Lead/Frontier on the same task
+        - Cite: tier handoff note
+        - Research next: log cost per finished task next to the D3 run
+- **D5 — Recap, memory, questions**
+    - One-page recap of the ladder: what each day added and why
+        - Cite: this note
+        - Research next: none
+    - Memory: transcripts → notes → wiki, dreaming; per-session retro, fix the environment, not the prompt; retro on what went _well_ too ("we don't learn from our successes" — Braithwaite)
+        - Cite: Anthropic, "The components of agent memory" (Nov 2026; dreaming raised wiki QA from 13% to 48%): https://www.anthropic.com/research/components-of-agent-memory
+        - Research next: SkillLearnBench (generating skills from experience): https://arxiv.org/abs/2604.20087; t128n/skills (dream, setup-dream); Handbook "Dream"
+    - Counter-position: no session recall at all; subsystem docs in each project's docs/ folder, plus a script that makes the model read the right doc for the topic
+        - Cite: https://steipete.me/posts/2025/shipping-at-inference-speed ("I've seen plenty of systems for folks wanting to refer to past sessions. Another thing I never need or use")
+        - Research next: docs-list script: https://github.com/steipete/agent-scripts/blob/main/scripts/docs-list.ts; Anthropic, "The components of agent memory"
+    - Redo the baseline next to D1; own the verdict
+        - Cite: Osmani, "Own the outer loop" (answerability): https://www.oreilly.com/radar/own-the-outer-loop/; https://www.slopmanifesto.com/ (resolutions 5, 8, 9)
+        - Research next: tier handoff note
+    - Cognitive debt is measurable: full delegation cut quiz scores (about 50% vs 65%) with no significant speed-up; the patterns that keep engagement (asking why, requesting explanations) preserve learning
+        - Cite: "How AI Impacts Skill Formation": https://arxiv.org/abs/2601.20245; Anthropic write-up: https://www.anthropic.com/research/AI-assistance-coding-skills
+        - Research next: Osmani, "Comprehension Debt" (O'Reilly Radar, Apr 2026)
+    - Counter-position: Steinberger does not read most of the code; he watches the stream, knows the structure, and treats the stream as the review
+        - Cite: https://steipete.me/posts/2025/shipping-at-inference-speed ("These days I don't read much code anymore. I watch the stream")
+        - Research next: the skill-formation study above is the counter-evidence; survivable only while nobody else has to maintain the code
+    - Project context lives in the tracker docs: one README per project that points at the rest
+        - Cite: OpenAI harness engineering (a short entry file that points into indexed docs): https://openai.com/index/harness-engineering/
+        - Research next: Handbook "Documentation"; [[2026-11-18 155704 work in agentic age]] (decision 2026-11-22 on project context; home repo rejected)
+    - Kanban vs upfront plan, as part of the pilot
+        - Cite: Nick Sawinyh, "The End of Process Theater": https://sawinyh.com/blog/end-of-process-theater.md; Kanban Guide: https://kanbanguides.org/english/
+        - Research next: Handbook "How we work"
+    - Open floor: their own repos, tier-ladder debrief
+        - Cite: none
+        - Research next: none
+    - Pilot plan and what to read next (evals for LLM features: out of scope this week)
+        - Cite: McKinsey on redesigning roles, not just tools (adopters who changed neither became top accelerators only 27% of the time): https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/beyond-the-copilot-scaling-the-agentic-product-development-life-cycle
+        - Research next: Osmani, Agentic Engineering (O'Reilly): https://www.oreilly.com/library/view/-/0642572392291/; Willison, Agentic Engineering Patterns: https://simonwillison.net/guides/agentic-engineering-patterns/; Hamel Husain on evals: https://hamel.dev; Handbook "Automations to create"; open item "pilot planning" in the tier handoff
