@@ -8,14 +8,45 @@
     <title>Beyond Autocomplete</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.css" />
     <script src="https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.js" defer></script>
+    <style>
+      .ba-title {
+        --px: 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35em;
+        margin: 0;
+      }
+      .ba-title + p {
+        margin-block-start: 2.2em;
+      }
+      .ba-title::before {
+        content: none;
+      }
+      .ba-line {
+        display: block;
+        width: calc(var(--cells) * var(--px));
+        height: calc(5 * var(--px));
+        fill: currentColor;
+        shape-rendering: crispEdges;
+      }
+    </style>
   </head>
   <body>
     <div class="reveal">
       <div class="slides">
         <section>
-          <p class="kicker">workshop</p>
-          <h1>Beyond Autocomplete</h1>
-          <p class="muted">five days of agentic engineering</p>
+          <p class="kicker">workshop · five days</p>
+          <h1 class="ba-title" aria-label="beyond autocomplete">
+            <svg class="ba-line" style="--cells: 23" viewBox="0 0 23 5" width="23" height="5" role="presentation" focusable="false">
+              <path fill-opacity=".22" d="M1 3h1v1h-1zM6 3h1v1h-1zM13 3h1v1h-1zM17 3h1v1h-1zM21 3h1v1h-1zM17 4h1v1h-1z" />
+              <path d="M0 0h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM0 1h3v1h-3zM4 1h3v1h-3zM8 1h1v1h-1zM10 1h1v1h-1zM12 1h3v1h-3zM16 1h3v1h-3zM20 1h3v1h-3zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM4 3h2v1h-2zM8 3h3v1h-3zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM0 4h3v1h-3zM4 4h3v1h-3zM10 4h1v1h-1zM12 4h3v1h-3zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3z" />
+            </svg>
+            <svg class="ba-line" style="--cells: 48" viewBox="0 0 48 5" width="48" height="5" role="presentation" focusable="false">
+              <path fill-opacity=".22" d="M5 2h1v1h-1zM35 2h1v1h-1zM5 3h1v1h-1zM9 3h2v1h-2zM13 3h1v1h-1zM17 3h2v1h-2zM21 3h1v1h-1zM25 3h1v1h-1zM27 3h1v1h-1zM35 3h1v1h-1zM39 3h1v1h-1zM42 3h2v1h-2zM47 3h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1z" />
+              <path d="M8 0h1v1h-1zM34 0h1v1h-1zM41 0h1v1h-1zM0 1h3v1h-3zM4 1h1v1h-1zM6 1h1v1h-1zM8 1h3v1h-3zM12 1h3v1h-3zM16 1h3v1h-3zM20 1h3v1h-3zM24 1h5v1h-5zM30 1h3v1h-3zM34 1h1v1h-1zM37 1h3v1h-3zM41 1h3v1h-3zM45 1h3v1h-3zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM34 2h1v1h-1zM37 2h1v1h-1zM39 2h1v1h-1zM41 2h1v1h-1zM45 2h1v1h-1zM47 2h1v1h-1zM0 3h3v1h-3zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM30 3h3v1h-3zM34 3h1v1h-1zM37 3h2v1h-2zM41 3h1v1h-1zM45 3h2v1h-2zM0 4h3v1h-3zM4 4h3v1h-3zM8 4h3v1h-3zM12 4h3v1h-3zM16 4h3v1h-3zM20 4h3v1h-3zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM34 4h2v1h-2zM37 4h3v1h-3zM41 4h3v1h-3zM45 4h3v1h-3z" />
+            </svg>
+          </h1>
+          <p class="muted">from typing prompts to handing over outcomes</p>
         </section>
 
         <!-- one <section> per slide; variants and helpers:
