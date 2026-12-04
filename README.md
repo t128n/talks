@@ -28,6 +28,7 @@ Keys: `→` next, `o` overview, `t` light/dark, `f` fullscreen, `Esc` exit overv
 <edition>/
   slides/       the deck: index.html, loading t128n/slides
   exercises/    exercise cards, one file per day
+  assets/       screenshots, borrowed charts, licensed images
   references/   source notes, raw/ for the unedited input
 ```
 

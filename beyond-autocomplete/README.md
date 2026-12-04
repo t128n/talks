@@ -14,4 +14,5 @@ open slides/index.html
 | :--- | :--- |
 | `slides/index.html` | the deck; loads `t128n/slides` from jsDelivr |
 | `exercises/` | exercise cards, one file per day (D1–D5) |
+| `assets/` | screenshots, borrowed charts, licensed images; provenance in its README |
 | `references/raw/` | source notes copied from the vault, unedited |
